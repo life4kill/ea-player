@@ -128,7 +128,12 @@ function savePlaylist(p) {
 // everything that must never appear in the log file
 function updateLogSecrets() {
   const s = store.settings();
-  log.setSecrets(store.playlists().flatMap(p => [p.password, p.username, p.url, p.m3uUrl, p.epgUrl]).concat(s.osPass, s.osApiKey, s.tmdbKey, s.omdbKey));
+  // a plain M3U address has no separate user name / password fields: take them (and the server name) out of the address itself
+  const parts = u => { try { const x = new URL(/^https?:\/\//i.test(u) ? u : 'http://' + u); return [x.hostname, x.username, x.password, x.searchParams.get('username'), x.searchParams.get('password')]; } catch { return []; } };
+  log.setSecrets(store.playlists().flatMap(p => {
+    const urls = [p.server, p.url, p.m3uUrl, p.epgUrl].filter(Boolean);
+    return [p.password, p.username, ...urls, ...urls.flatMap(parts)];
+  }).concat(s.osUser, s.osPass, s.osApiKey, s.tmdbKey, s.omdbKey));
 }
 function getPlaylist(pid) { return store.playlists().find(p => p.id === pid); }
 
@@ -334,7 +339,7 @@ function registerIpc() {
     const vlc = findVLC();
     if (!vlc) throw new Error('VLC bulunamadı. Ayarlar > Oynatıcı bölümünden VLC yolunu belirtin.');
     const args = [url, `--meta-title=${title || 'EA Player'}`, `--http-user-agent=${net.getUserAgent()}`, '--no-video-title-show'];
-    log.info('player', 'external VLC launched', url);
+    log.info('player', 'external VLC launched', { scheme: url.split(':')[0] });     // never the address: it contains the account
     const child = spawn(vlc, args, { detached: true, stdio: 'ignore' });
     child.unref();
     return true;
@@ -380,6 +385,7 @@ app.whenReady().then(() => {
   log.init();
   try { store.migrate(); } catch (e) { log.warn('main', 'migration failed', e.message); }
   try { updateLogSecrets(); } catch {}
+  log.scrub();
   log.info('main', 'start', { version: app.getVersion(), electron: process.versions.electron });
   setupNetwork();
   registerIpc();

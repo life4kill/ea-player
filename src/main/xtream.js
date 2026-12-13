@@ -35,7 +35,7 @@ class Xtream {
     if (String(data.user_info.auth) === '0') throw new Error('Kullanıcı adı veya şifre hatalı');
     const ui = data.user_info, si = data.server_info || {};
     return {
-      status: ui.status, username: ui.username,
+      status: ui.status,
       expDate: ui.exp_date ? parseInt(ui.exp_date, 10) * 1000 : null,
       isTrial: String(ui.is_trial) === '1',
       activeCons: parseInt(ui.active_cons, 10) || 0,

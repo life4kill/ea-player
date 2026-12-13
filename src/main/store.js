@@ -38,7 +38,9 @@ function dec(str) {
 
 // m3uUrl / epgUrl also carry the username and password in their query string
 const SECRET_FIELDS = ['password', 'username', 'url', 'm3uUrl', 'epgUrl'];
-const SECRET_SETTINGS = ['osPass', 'osApiKey', 'tmdbKey', 'omdbKey', 'pin'];
+const SECRET_SETTINGS = ['osUser', 'osPass', 'osApiKey', 'tmdbKey', 'omdbKey', 'pin'];
+// 1.1.0 and older also kept a second, unencrypted copy of the user name inside the provider's account info; nothing uses it
+const dropAccountUser = p => { if (!p.account || !('username' in p.account)) return p; const { username, ...account } = p.account; return { ...p, account }; };
 const mapFields = (obj, fields, fn) => { const o = { ...obj }; fields.forEach(f => { if (o[f]) o[f] = fn(String(o[f])); }); return o; };
 const isEnc = s => /^(enc|b64):/.test(s);
 // when the keychain refuses to decrypt (access denied, other user) the value reads as '' - never overwrite the stored one with that
@@ -121,7 +123,7 @@ const store = {
     for (const [name, fields] of [['playlists.json', SECRET_FIELDS], ['settings.json', SECRET_SETTINGS]]) {
       const file = path.join(root(), name), raw = readJSON(file, null);
       if (!raw) continue;
-      const out = Array.isArray(raw) ? raw.map(p => mapFields(p, fields, seal)) : mapFields(raw, fields, seal);
+      const out = Array.isArray(raw) ? raw.map(p => mapFields(dropAccountUser(p), fields, seal)) : mapFields(raw, fields, seal);
       if (JSON.stringify(out) !== JSON.stringify(raw)) writeJSON(file, out);
       try { fs.chmodSync(file, 0o600); } catch {}
     }
