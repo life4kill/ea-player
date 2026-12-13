@@ -6,8 +6,11 @@
   "main": "src/main/main.js",
   "author": "EA Player",
   "license": "MIT",
+  "homepage": "https://github.com/life4kill/ea-player#readme",
+  "bugs": "https://github.com/life4kill/ea-player/issues",
   "scripts": {
     "start": "electron .",
+    "test": "node --test test/*.test.js",
     "dist": "electron-builder --win nsis portable",
     "pack": "electron-builder --win dir",
     "dist:mac": "electron-builder --mac dmg zip",
