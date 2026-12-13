@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * blob: data:; connect-src *; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>EA Player</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="titlebar">
+    <div class="brand"><div class="logo-mark" id="logo-mark"></div>EA <small>Player</small></div>
+    <div class="tb-search">
+      <span id="tb-search-ic"></span>
+      <input id="global-search" placeholder="Kanal, film veya dizi ara…" spellcheck="false">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="tb-right">
+      <div class="sync-pill hidden" id="sync-pill"></div>
+      <div class="pl-switch" id="pl-switch"></div>
+    </div>
+  </header>
+
+  <nav id="sidebar"></nav>
+
+  <main id="main"><div id="view"></div></main>
+
+  <div id="player-overlay" class="hidden-player"></div>
+  <div id="toasts"></div>
+
+  <script src="../../node_modules/mpegts.js/dist/mpegts.js"></script>
+  <script src="../../node_modules/hls.js/dist/hls.min.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/virtual.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/subs.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/live.js"></script>
+  <script src="js/views/vod.js"></script>
+  <script src="js/views/detail.js"></script>
+  <script src="js/views/library.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/onboarding.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

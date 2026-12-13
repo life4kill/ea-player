@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+# local test data / profiles (may contain encrypted credentials)
+tools/**/ud/
+tools/**/ud2/
+tools/**/realud/
+*.ts.sample
+*.pcm
+.env
+
+# TV paketine eklenen yerel hesap bilgisi (gizli tutulur)
+tv/local/
+
+# kişisel notlar ve anahtarlar (depo herkese açık)
+CLAUDE.local.md
+ozel/
+.env.*
+*.p12
+*.pem
+*.key
+*.wgt
+.claude/

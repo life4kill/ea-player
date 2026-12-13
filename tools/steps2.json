@@ -1,0 +1,10 @@
+[
+ ["", "location.reload(); return 1", 4000],
+ ["01-home", "App.go('home'); const t=document.querySelector('.shelf-track'); return {tw:t.scrollWidth, cw:t.clientWidth, navs:document.querySelectorAll('.shelf-nav').length}", 2000],
+ ["02-home-shelf-scrolled", "document.getElementById('home-scroll').scrollTop=500; const tr=document.querySelectorAll('.shelf-track')[1]; tr.dispatchEvent(new WheelEvent('wheel',{deltaY:600,bubbles:true,cancelable:true})); const el=tr.closest('.shelf-wrap'); return tr.scrollLeft", 1200],
+ ["03-movies", "App.go('movies'); const q=document.getElementById('vd-q'); q.value='uzun'; q.dispatchEvent(new Event('input')); return 1", 2000],
+ ["04-live", "App.go('live'); await new Promise(r=>setTimeout(r,400)); App.playChannel(App.views.live.items[2], App.views.live.items, {mode:'docked'}); return 1", 5000],
+ ["05-player-side", "Player.expand(); await new Promise(r=>setTimeout(r,500)); Player.action('list'); Player.video.pause(); Player.wake(); return document.getElementById('player').className", 1200],
+ ["06-series-eps", "Player.close(); App.go('series'); const s=App.content.series.items[3]; App.markWatched(App.key('episode','90031'), true); App.openDetail('series', s); await new Promise(r=>setTimeout(r,2000)); document.querySelector('.sheet-scroll').scrollTop=400; return 1", 800],
+ ["07-settings", "document.querySelectorAll('.sheet-wrap').forEach(s=>s.remove()); App.go('settings',{sec:'playlists'}); return 1", 1000]
+]
