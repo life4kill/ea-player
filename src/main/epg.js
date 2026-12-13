@@ -26,6 +26,9 @@ function unescape(s) {
     }).trim();
 }
 
+// channel ids come from the guide file: "constructor", "__proto__" … must not hit built-in object members
+const own = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+
 const normName = s => (s || '').toLowerCase()
   .replace(/\b(hd|fhd|uhd|4k|sd|hevc|h265|tr|turkey|türkiye)\b/g, '')
   .replace(/^[a-z]{2,3}\s*[:|]\s*/, '')
@@ -34,8 +37,8 @@ const normName = s => (s || '').toLowerCase()
 function parseXMLTV(text) {
   const now = Date.now();
   const from = now - 6 * 3600e3, to = now + 3 * 86400e3;
-  const channels = {};
-  const names = {};
+  const channels = Object.create(null);
+  const names = Object.create(null);
   const chRe = /<channel\b[^>]*\bid="([^"]*)"[^>]*>([\s\S]*?)<\/channel>/g;
   let m;
   while ((m = chRe.exec(text))) {
@@ -72,10 +75,10 @@ async function loadXMLTV(url) {
 
 function resolveChannel(epg, epgId, name) {
   if (!epg) return null;
-  if (epgId) { const k = epgId.toLowerCase(); if (epg.channels[k]) return k; }
+  if (epgId) { const k = epgId.toLowerCase(); if (own(epg.channels, k)) return k; }
   const n = normName(name);
-  if (n && epg.names[n] && epg.channels[epg.names[n]]) return epg.names[n];
-  if (n && epg.channels[n]) return n;
+  if (n && own(epg.names, n) && own(epg.channels, epg.names[n])) return epg.names[n];
+  if (n && own(epg.channels, n)) return n;
   return null;
 }
 

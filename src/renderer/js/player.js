@@ -380,7 +380,7 @@ const Player = {
     if (!mi) return;
     const ac = mi.audioCodec || '';
     if (ac && window.MediaSource && !MediaSource.isTypeSupported(`audio/mp4; codecs="${ac}"`)) {
-      this.osd(icon('alert') + 'Ses formatı desteklenmiyor (' + ac + ')', 4000);
+      this.osd(icon('alert') + 'Ses formatı desteklenmiyor (' + esc(ac) + ')', 4000);
     }
   },
 

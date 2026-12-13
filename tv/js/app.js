@@ -7,7 +7,7 @@ const DEFAULTS = {
 };
 
 const App = {
-  version: '1.0.0',
+  version: '1.1.0',
   settings: {}, accounts: [], acc: null, src: null,
   stack: [],          // [{name, params, el, screen, focus}]
 

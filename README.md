@@ -3,10 +3,20 @@
 Windows ve macOS için modern IPTV oynatıcı (Electron) ve Samsung TV (Tizen) uygulaması. M3U / M3U_PLUS bağlantıları, M3U dosyaları ve Xtream Codes hesapları.
 
 ## Kurulum
-Hazır kurulum dosyası yoktur; aşağıdaki **Geliştirme** komutlarıyla üretilir:
-- `dist/EA Player Setup 1.0.0.exe` — kurulum sihirbazı (masaüstü kısayolu oluşturur)
-- `dist/EAPlayer-Portable-1.0.0.exe` — kurulum gerektirmeyen taşınabilir sürüm
-- `dist/EAPlayer-1.0.0-mac-x64.dmg` — macOS (Intel). İmzasız olduğu için ilk açılışta uygulamaya sağ tıklayıp **Aç** deyin.
+Hazır dosyalar: [**Releases**](https://github.com/life4kill/ea-player/releases/latest)
+
+| Cihaz | Dosya |
+|---|---|
+| Windows 10/11 (64 bit) | `EAPlayer-Setup-….exe` (kurulum) veya `EAPlayer-Portable-….exe` (kurulumsuz) |
+| Mac, Apple Silicon (M1 ve sonrası) | `EAPlayer-…-mac-arm64.dmg` |
+| Mac, Intel | `EAPlayer-…-mac-x64.dmg` |
+| Samsung TV (Tizen) | `EAPlayer-TV-imzasiz.wgt` — aşağıdaki **Samsung TV** bölümüne bakın |
+
+Uygulamalar ücretli geliştirici sertifikasıyla imzalı değildir, ilk açılışta uyarı çıkar:
+- **Windows:** “Ek bilgi” › “Yine de çalıştır”.
+- **Mac:** uygulamayı Uygulamalar klasörüne sürükleyip bir kez açmayı deneyin, sonra Sistem Ayarları › Gizlilik ve Güvenlik › “Yine de Aç”.
+
+İndirdiğiniz dosyayı `SHA256.txt` içindeki değerle karşılaştırabilirsiniz.
 
 ## Öne çıkanlar
 - `get.php?username=…&password=…&type=m3u_plus&output=mpegts` bağlantılarından Xtream bilgileri otomatik algılanır
@@ -31,12 +41,16 @@ npm install
 npm start          # uygulamayı çalıştır
 npm run dist       # kurulum + portable exe üret (Windows)
 npm run dist:mac   # dmg + zip üret (macOS)
+tools/release.sh   # paylaşılacak tüm paketler (macOS'ta; kişisel dosyalar girmez)
 ```
 Not: NSIS, 260 karakteri aşan klasör yollarında derleme yapamaz; derlemeyi kısa bir yolda çalıştırın.
 
 ## Samsung TV (Tizen)
 `tv/` klasörü: kumandayla kullanılan ayrı bir web uygulaması (AVPlay ile donanımda oynatma, otomatik Türkçe altyazı, orijinal ses dili, kaldığın yerden devam).
 ```
-tools/tv/build.sh              # dist/tv/EAPlayer.wgt üret
+tools/tv/build.sh              # dist/tv/EAPlayer-TV-imzasiz.wgt üret (imzasız)
 tools/tv/build.sh 192.168.1.x  # TV'ye kur ve aç (TV'de Geliştirici Modu + Samsung sertifikası gerekir)
 ```
+
+Samsung TV'ler yalnızca **kendi TV'niz için alınmış bir Samsung sertifikasıyla** imzalanmış paketleri kurar; bu yüzden indirilen `.wgt` doğrudan kurulamaz. Tizen Studio'da `EAPlayer` adlı bir Samsung sertifika profili oluşturup bu depodan ikinci komutu çalıştırmak en kolay yoldur.
+**İmzaladığınız `.wgt` dosyasını paylaşmayın:** imzanın içinde Samsung hesabınızın e-postası ve TV'nizin kimlik numarası bulunur.

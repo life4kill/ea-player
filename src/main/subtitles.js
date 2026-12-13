@@ -9,7 +9,9 @@ const { app, net } = require('electron');
 const store = require('./store');
 const log = require('./log');
 
-const BASE = () => (process.env.NOVA_OS_BASE || 'https://api.opensubtitles.com/api/v1').replace(/\/+$/, '');
+// test override: only when running from source, so a packaged app always talks to the real service
+const DEV_BASE = app.isPackaged ? '' : process.env.NOVA_OS_BASE || '';
+const BASE = () => (DEV_BASE || 'https://api.opensubtitles.com/api/v1').replace(/\/+$/, '');
 const UA = () => `EAPlayer v${app.getVersion()}`;
 const subsDir = () => path.join(app.getPath('userData'), 'subs');
 
@@ -89,7 +91,7 @@ async function ensureLogin() {
     const r = await call('POST', '/login', { body: { username: user, password: pass }, auth: false });
     token = r.token; tokenUser = user; tokenAt = Date.now();
     tokenBase = r.base_url ? `https://${String(r.base_url).replace(/^https?:\/\//, '')}/api/v1` : null;
-    if (process.env.NOVA_OS_BASE) tokenBase = null;
+    if (DEV_BASE) tokenBase = null;
   } catch (e) {
     token = null;
     log.warn('subs', 'login failed', e.message);

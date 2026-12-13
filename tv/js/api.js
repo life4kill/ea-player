@@ -188,11 +188,11 @@ class M3USource {
     for (const raw of text.split(/\r?\n/)) {
       const line = raw.trim();
       if (!line) continue;
-      if (line.startsWith('#EXTINF')) { cur = splitExtinf(line); continue; }
+      if (line.startsWith('#EXTINF')) { cur = splitExtinf(line.slice(0, 20000)); continue; }
       if (line.startsWith('#EXTGRP:')) { extgrp = line.slice(8).trim(); continue; }
       if (line.startsWith('#')) continue;
       const a = cur ? cur.attrs : {};
-      const title = (cur && cur.title) || a['tvg-name'] || line.split('/').pop();
+      const title = ((cur && cur.title) || a['tvg-name'] || line.split('/').pop()).slice(0, 300);
       const group = a['group-title'] || extgrp || 'Diğer';
       const logo = a['tvg-logo'] || '';
       const kind = classify(line, title, group);

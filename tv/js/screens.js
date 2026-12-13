@@ -366,7 +366,7 @@ Screens.detail = {
     const it = this.it;
     const bits = [];
     const year = it.year || (info.releaseDate || '').slice(0, 4);
-    if (year) bits.push(year);
+    if (year) bits.push(esc(year));
     const rating = info.rating || it.rating;
     if (rating) bits.push(icon('star') + Number(rating).toFixed(1));
     if (info.duration) bits.push(esc(String(info.duration).replace(/^00:/, '').replace(/:\d\d$/, '').replace(':', ' sa ') + (String(info.duration).length > 5 ? ' dk' : '')));
@@ -581,7 +581,7 @@ Screens.settings = {
     } else if (v === 'edit') App.go('onboard', { edit: App.acc });
     else if (v === 'del') {
       if (!(await confirmBox('“' + (App.acc.name || 'Hesap') + '” silinsin mi?', 'Bu TV’den kaldırılır.', 'Sil'))) return;
-      App.accounts = App.accounts.filter(a => a.id !== App.acc.id); DB.set('accounts', App.accounts);
+      App.accounts = App.accounts.filter(a => a.id !== App.acc.id); DB.set('accounts', App.accounts); DB.del('pendingAcc');
       if (App.accounts.length) App.useAccount(App.accounts[0]); else { App.acc = null; App.go('onboard', { root: true }); }
     }
   },

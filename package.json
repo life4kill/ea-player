@@ -1,7 +1,7 @@
 {
   "name": "ea-player",
   "productName": "EA Player",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modern IPTV player - M3U / Xtream Codes, Live TV, Movies, Series, EPG",
   "main": "src/main/main.js",
   "author": "EA Player",
@@ -30,15 +30,26 @@
     },
     "files": [
       "src/**/*",
-      "package.json"
+      "package.json",
+      "THIRD-PARTY.md"
     ],
     "asarUnpack": [
       "node_modules/ffmpeg-static/**"
     ],
     "win": {
       "target": [
-        "nsis",
-        "portable"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "build/icon.png"
     },
@@ -46,7 +57,8 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "EA Player"
+      "shortcutName": "EA Player",
+      "artifactName": "EAPlayer-Setup-${version}.exe"
     },
     "portable": {
       "artifactName": "EAPlayer-Portable-${version}.exe"
@@ -54,21 +66,15 @@
     "mac": {
       "target": [
         {
-          "target": "dmg",
-          "arch": [
-            "x64"
-          ]
+          "target": "dmg"
         },
         {
-          "target": "zip",
-          "arch": [
-            "x64"
-          ]
+          "target": "zip"
         }
       ],
       "icon": "build/icon.png",
       "category": "public.app-category.video",
-      "identity": null,
+      "identity": "-",
       "hardenedRuntime": false,
       "darkModeSupport": true,
       "artifactName": "EAPlayer-${version}-mac-${arch}.${ext}"
@@ -76,6 +82,15 @@
     "dmg": {
       "title": "EA Player ${version}",
       "artifactName": "EAPlayer-${version}-mac-${arch}.${ext}"
+    },
+    "npmRebuild": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
     }
   },
   "overrides": {

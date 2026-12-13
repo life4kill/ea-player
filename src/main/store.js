@@ -41,6 +41,8 @@ const SECRET_FIELDS = ['password', 'username', 'url', 'm3uUrl', 'epgUrl'];
 const SECRET_SETTINGS = ['osPass', 'osApiKey', 'tmdbKey', 'omdbKey', 'pin'];
 const mapFields = (obj, fields, fn) => { const o = { ...obj }; fields.forEach(f => { if (o[f]) o[f] = fn(String(o[f])); }); return o; };
 const isEnc = s => /^(enc|b64):/.test(s);
+// when the keychain refuses to decrypt (access denied, other user) the value reads as '' - never overwrite the stored one with that
+const keepUnreadable = (next, raw, fields) => { if (raw) fields.forEach(f => { if (!next[f] && raw[f] && isEnc(String(raw[f])) && !dec(raw[f])) next[f] = raw[f]; }); return next; };
 
 // ---- content cache: every stream / EPG address contains the account's credentials, so the whole file is encrypted
 // (AES-256-GCM; the random key itself is protected by safeStorage)
@@ -135,7 +137,8 @@ const store = {
   settings() { return mapFields({ ...DEFAULT_SETTINGS, ...readJSON(path.join(root(), 'settings.json'), {}) }, SECRET_SETTINGS, dec); },
   saveSettings(s) {
     const merged = { ...this.settings(), ...s };
-    writeJSON(path.join(root(), 'settings.json'), mapFields(merged, SECRET_SETTINGS, enc));
+    const file = path.join(root(), 'settings.json');
+    writeJSON(file, keepUnreadable(mapFields(merged, SECRET_SETTINGS, enc), readJSON(file, null), SECRET_SETTINGS));
     return merged;
   },
 
@@ -144,7 +147,8 @@ const store = {
     return list.map(p => mapFields(p, SECRET_FIELDS, dec));
   },
   savePlaylists(list) {
-    writeJSON(path.join(root(), 'playlists.json'), list.map(p => mapFields(p, SECRET_FIELDS, enc)));
+    const file = path.join(root(), 'playlists.json'), raw = readJSON(file, []);
+    writeJSON(file, list.map(p => keepUnreadable(mapFields(p, SECRET_FIELDS, enc), raw.find(x => x.id === p.id), SECRET_FIELDS)));
   },
 
   state() { const s = readJSON(path.join(root(), 'state.json'), {}); return { ...DEFAULT_STATE, ...s }; },

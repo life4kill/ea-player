@@ -74,7 +74,7 @@ function parseM3U(text) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith('#EXTINF')) {
-      cur = splitExtinf(line);
+      cur = splitExtinf(line.slice(0, 20000));
       continue;
     }
     if (line.startsWith('#EXTGRP:')) { extgrp = line.slice(8).trim(); continue; }
@@ -89,7 +89,7 @@ function parseM3U(text) {
     // URL line
     const url = line;
     const attrs = cur ? cur.attrs : {};
-    const title = (cur && cur.title) || attrs['tvg-name'] || url.split('/').pop();
+    const title = ((cur && cur.title) || attrs['tvg-name'] || url.split('/').pop()).slice(0, 300);   // absurdly long names would freeze the patterns below
     const group = attrs['group-title'] || extgrp || 'Diğer';
     const logo = attrs['tvg-logo'] || attrs['logo'] || '';
     const kind = classify(url, title, group);
