@@ -67,6 +67,7 @@ Windows ve macOS için Electron tabanlı IPTV oynatıcı (eski adı "Nova IPTV",
 - `tools/mock/server.js`: sahte Xtream sunucusu (127.0.0.1:8099, kullanıcı/şifre `test`/`test`): 3000 kanal, 20k film, 4.6k dizi, garip görsel boyutları, 1003 = ölü kanal, 1004 = XUI tarzı bozuk yönlendirme, 1005 = hiç veri göndermeyen kanal. Canlı yayın için internetten Mux test akışını kullanır.
 - `tools/tour.js` + `tools/steps*.json`: tüm ekranları gezip ekran görüntüsü alır. `tools/audiotest2.js`: ses boşluğu/takılma ölçümü (örnek bazında).
 - Mac derleme: `npm run dist:mac` (dmg + zip).
+- `package.json › overrides`: electron-builder 26'nın eski `glob`/`minimatch` bağımlılıklarındaki güvenlik uyarılarını kapatır (`@electron/asar` 4, Node 22.12+ ister). electron-builder yükseltilince gerekli olup olmadığına bak; değiştirirsen `tools/release.sh` ile dene.
 - Windows derleme: `npx electron-builder --win nsis portable`. **NSIS 260 karakter yol sınırı** — derlemeyi kısa bir yolda yap.
 
 ## Güvenlik

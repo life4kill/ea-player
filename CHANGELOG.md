@@ -4,6 +4,7 @@
 
 - Added the MIT license text, an English README, contribution and security guides, and issue forms.
 - Added tests for playlist, guide and subtitle parsing and for log masking.
+- Updated the packaging tools' `glob` and `minimatch` to versions without known vulnerabilities. They are not part of the app. Building now needs Node.js 22.12 or later.
 
 ## 1.1.1 (2026-12-13)
 

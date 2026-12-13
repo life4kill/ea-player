@@ -49,7 +49,7 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Development
 
-Requires Node.js 22 or later.
+Requires Node.js 22.12 or later.
 
 ```
 npm install
