@@ -1,0 +1,44 @@
+name: Bug report / Hata bildirimi
+description: Something does not work / Bir şey çalışmıyor
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not post playlist links, server addresses, usernames or passwords.**
+        **Liste bağlantısı, sunucu adresi, kullanıcı adı veya şifre paylaşmayın.**
+  - type: input
+    id: version
+    attributes:
+      label: App version / Uygulama sürümü
+      placeholder: 1.1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device / Cihaz
+      options:
+        - Windows
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Samsung TV (Tizen)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened, and how can we reproduce it? / Ne oldu, nasıl tekrarlanır?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Ne olmasını beklerdiniz?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Gizlilik
+      options:
+        - label: I removed all account details. / Tüm hesap bilgilerini çıkardım.
+          required: true
